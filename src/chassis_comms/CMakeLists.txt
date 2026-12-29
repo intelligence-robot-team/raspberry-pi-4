@@ -69,7 +69,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
 add_executable(command_input_node src/command_input_node.cpp)
 ament_target_dependencies(command_input_node rclcpp std_msgs)
 rosidl_get_typesupport_target(cpp_typesupport_target ${PROJECT_NAME} "rosidl_typesupport_cpp")
-target_link_libraries(command_input_node PRIVATE
+target_link_libraries(command_input_node
   chassis_protocol
   "${cpp_typesupport_target}"
 )
@@ -78,13 +78,13 @@ chassis_enable_warnings(command_input_node)
 
 add_executable(chassis_interface_node src/chassis_interface_node.cpp)
 ament_target_dependencies(chassis_interface_node rclcpp std_msgs)
-target_link_libraries(chassis_interface_node PRIVATE "${cpp_typesupport_target}")
+target_link_libraries(chassis_interface_node "${cpp_typesupport_target}")
 target_compile_features(chassis_interface_node PRIVATE cxx_std_17)
 chassis_enable_warnings(chassis_interface_node)
 
 add_executable(can_bridge_node src/can_bridge_node.cpp)
 ament_target_dependencies(can_bridge_node rclcpp std_msgs)
-target_link_libraries(can_bridge_node PRIVATE
+target_link_libraries(can_bridge_node
   chassis_can_frame
   "${cpp_typesupport_target}"
 )
