@@ -1,0 +1,6 @@
+command_input_node:
+  ros__parameters:
+    udp_listen_address: "0.0.0.0"
+    udp_port: 5005
+    receive_poll_period_ms: 5
+

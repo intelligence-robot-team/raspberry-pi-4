@@ -1,0 +1,6 @@
+can_bridge_node:
+  ros__parameters:
+    # This name must already exist as a SocketCAN interface (for example can0 or vcan0).
+    can_interface: can0
+    receive_poll_period_ms: 5
+

@@ -1,0 +1,9 @@
+build/
+install/
+log/
+compile_commands.json
+
+*.swp
+*~
+.vscode/
+
