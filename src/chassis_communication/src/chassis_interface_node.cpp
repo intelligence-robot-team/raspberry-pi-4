@@ -2,11 +2,11 @@
 
 #include <rclcpp/rclcpp.hpp>
 
-#include "chassis_comms/msg/mcu_chassis_command.hpp"
+#include "chassis_communication/msg/mcu_chassis_command.hpp"
 
 namespace
 {
-using CommandMessage = chassis_comms::msg::McuChassisCommand;
+using CommandMessage = chassis_communication::msg::McuChassisCommand;
 
 class ChassisInterfaceNode final : public rclcpp::Node
 {

@@ -1,11 +1,11 @@
-#ifndef CHASSIS_COMMS_PROTOCOL_HPP_
-#define CHASSIS_COMMS_PROTOCOL_HPP_
+#ifndef CHASSIS_COMMUNICATION_PROTOCOL_HPP_
+#define CHASSIS_COMMUNICATION_PROTOCOL_HPP_
 
 #include <array>
 #include <cstddef>
 #include <cstdint>
 
-namespace chassis_comms::protocol
+namespace chassis_communication::protocol
 {
 
 // Values of the 29-bit extended CAN identifiers. SocketCAN's CAN_EFF_FLAG is
@@ -51,6 +51,6 @@ struct Feedback
 // eight-byte little-endian payload. Frame validity is checked by the CAN bridge.
 [[nodiscard]] Feedback decodeFeedback(const Payload & payload) noexcept;
 
-}  // namespace chassis_comms::protocol
+}  // namespace chassis_communication::protocol
 
-#endif  // CHASSIS_COMMS_PROTOCOL_HPP_
+#endif  // CHASSIS_COMMUNICATION_PROTOCOL_HPP_

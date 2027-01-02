@@ -1,11 +1,11 @@
-#ifndef CHASSIS_COMMS_CAN_FRAME_CODEC_HPP_
-#define CHASSIS_COMMS_CAN_FRAME_CODEC_HPP_
+#ifndef CHASSIS_COMMUNICATION_CAN_FRAME_CODEC_HPP_
+#define CHASSIS_COMMUNICATION_CAN_FRAME_CODEC_HPP_
 
 #include <cstdint>
 
-#include "chassis_comms/protocol.hpp"
+#include "chassis_communication/protocol.hpp"
 
-namespace chassis_comms::can
+namespace chassis_communication::can
 {
 
 inline constexpr std::uint32_t kMaxExtendedFrameId = 0x1FFFFFFFU;
@@ -34,7 +34,7 @@ struct Frame
   const Frame & frame,
   protocol::Feedback & feedback) noexcept;
 
-}  // namespace chassis_comms::can
+}  // namespace chassis_communication::can
 
-#endif  // CHASSIS_COMMS_CAN_FRAME_CODEC_HPP_
+#endif  // CHASSIS_COMMUNICATION_CAN_FRAME_CODEC_HPP_
 

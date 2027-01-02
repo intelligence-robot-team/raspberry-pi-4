@@ -1,12 +1,12 @@
-#include "chassis_comms/can_frame_codec.hpp"
+#include "chassis_communication/can_frame_codec.hpp"
 
 #include <cstdint>
 #include <iostream>
 
 namespace
 {
-namespace protocol = chassis_comms::protocol;
-namespace can = chassis_comms::can;
+namespace protocol = chassis_communication::protocol;
+namespace can = chassis_communication::can;
 
 int g_failures = 0;
 

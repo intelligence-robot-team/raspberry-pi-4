@@ -7,7 +7,7 @@ from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
-    share_dir = FindPackageShare("chassis_comms")
+    share_dir = FindPackageShare("chassis_communication")
     command_config = PathJoinSubstitution([share_dir, "config", "command_input.yaml"])
     bridge_config = PathJoinSubstitution([share_dir, "config", "can_bridge.yaml"])
 
@@ -26,7 +26,7 @@ def generate_launch_description():
             description="UDP port shared with the computer remote sender.",
         ),
         Node(
-            package="chassis_comms",
+            package="chassis_communication",
             executable="command_input_node",
             name="command_input_node",
             output="screen",
@@ -36,13 +36,13 @@ def generate_launch_description():
             ],
         ),
         Node(
-            package="chassis_comms",
+            package="chassis_communication",
             executable="chassis_interface_node",
             name="chassis_interface_node",
             output="screen",
         ),
         Node(
-            package="chassis_comms",
+            package="chassis_communication",
             executable="can_bridge_node",
             name="can_bridge_node",
             output="screen",

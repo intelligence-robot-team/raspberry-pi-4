@@ -2,29 +2,29 @@
 
 目标只有一个：电脑发一个 8 字节 UDP 帧，树莓派收到后发出恰好一帧 CAN。
 所有树莓派命令在 `mzy@mzy-pi` 的 Bash 中执行，源码位置是
-`/home/mzy/ros2_ws/src/chassis_comms`。
+`/home/mzy/ros2_ws/src/chassis_communication`。
 
 标有 `sudo` 的步骤由你手动执行；仓库不修改系统配置、设备树或内核模块，也不记录密码。
 
 ## 1. 构建和三节点检查
 
 确保以下文件已从本工作区同步到树莓派：
-`/home/mzy/ros2_ws/src/chassis_comms/package.xml`。
+`/home/mzy/ros2_ws/src/chassis_communication/package.xml`。
 
 ```bash
 source /opt/ros/humble/setup.bash
 cd /home/mzy/ros2_ws
-colcon build --symlink-install --packages-select chassis_comms
+colcon build --symlink-install --packages-select chassis_communication
 source /home/mzy/ros2_ws/install/setup.bash
-ctest --test-dir /home/mzy/ros2_ws/build/chassis_comms --output-on-failure
+ctest --test-dir /home/mzy/ros2_ws/build/chassis_communication --output-on-failure
 ```
 
 预期看到 `100% tests passed, 0 tests failed out of 3`。再检查安装结果：
 
 ```bash
-ros2 interface show chassis_comms/msg/McuChassisCommand
-ros2 pkg executables chassis_comms
-test -f /home/mzy/ros2_ws/install/chassis_comms/share/chassis_comms/launch/chassis.launch.py && echo LAUNCH_OK
+ros2 interface show chassis_communication/msg/McuChassisCommand
+ros2 pkg executables chassis_communication
+test -f /home/mzy/ros2_ws/install/chassis_communication/share/chassis_communication/launch/chassis.launch.py && echo LAUNCH_OK
 ```
 
 预期能看到 `McuChassisCommand` 的 `header/mode/seq/a/b/c` 六个字段、三个可执行程序
@@ -51,7 +51,7 @@ ip link show dev vcan0
 ```bash
 source /opt/ros/humble/setup.bash
 source /home/mzy/ros2_ws/install/setup.bash
-ros2 launch chassis_comms chassis.launch.py can_interface:=vcan0 udp_port:=5005
+ros2 launch chassis_communication chassis.launch.py can_interface:=vcan0 udp_port:=5005
 ```
 
 预期日志出现 UDP 监听 `0.0.0.0:5005`、接口节点从
@@ -167,7 +167,7 @@ sudo ip link set can0 up
 ```bash
 source /opt/ros/humble/setup.bash
 source /home/mzy/ros2_ws/install/setup.bash
-ros2 launch chassis_comms chassis.launch.py can_interface:=can0 udp_port:=5005
+ros2 launch chassis_communication chassis.launch.py can_interface:=can0 udp_port:=5005
 ```
 
 然后用 `candump can0` 和单帧 UDP 脚本检查真实收发；用

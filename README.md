@@ -52,12 +52,12 @@ UDP 不携带 ROS `Header`；树莓派接收时补时间戳。监听地址默认
 
 ## 主要文件
 
-- [McuChassisCommand.msg](src/chassis_comms/msg/McuChassisCommand.msg)
-- [ChassisFeedback.msg](src/chassis_comms/msg/ChassisFeedback.msg)
-- [command_input_node.cpp](src/chassis_comms/src/command_input_node.cpp)
-- [chassis_interface_node.cpp](src/chassis_comms/src/chassis_interface_node.cpp)
-- [can_bridge_node.cpp](src/chassis_comms/src/can_bridge_node.cpp)
-- [chassis.launch.py](src/chassis_comms/launch/chassis.launch.py)
+- [McuChassisCommand.msg](src/chassis_communication/msg/McuChassisCommand.msg)
+- [ChassisFeedback.msg](src/chassis_communication/msg/ChassisFeedback.msg)
+- [command_input_node.cpp](src/chassis_communication/src/command_input_node.cpp)
+- [chassis_interface_node.cpp](src/chassis_communication/src/chassis_interface_node.cpp)
+- [can_bridge_node.cpp](src/chassis_communication/src/can_bridge_node.cpp)
+- [chassis.launch.py](src/chassis_communication/launch/chassis.launch.py)
 - [architecture.md](docs/architecture.md)
 - [树莓派构建与单帧验收](docs/raspberry-pi.md)
 
@@ -66,9 +66,9 @@ UDP 不携带 ROS `Header`；树莓派接收时补时间戳。监听地址默认
 已在 Windows + MSVC 19.44（C++17）执行通过：
 
 ```powershell
-cmake -S D:\Project\mzy-pi\src\chassis_comms -B D:\Project\mzy-pi\build\host-protocol -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=ON
-cmake --build D:\Project\mzy-pi\build\host-protocol --config Release
-ctest --test-dir D:\Project\mzy-pi\build\host-protocol -C Release --output-on-failure
+cmake -S D:\Project\raspberry-pi-4\src\chassis_communication -B D:\Project\raspberry-pi-4\build\host-protocol-chassis-communication -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=ON
+cmake --build D:\Project\raspberry-pi-4\build\host-protocol-chassis-communication --config Release
+ctest --test-dir D:\Project\raspberry-pi-4\build\host-protocol-chassis-communication -C Release --output-on-failure
 ```
 
 预期 `100% tests passed, 0 tests failed out of 3`。测试程序分别检查 14 项协议向量、
@@ -81,9 +81,9 @@ ctest --test-dir D:\Project\mzy-pi\build\host-protocol -C Release --output-on-fa
 ```bash
 source /opt/ros/humble/setup.bash
 cd /home/mzy/ros2_ws
-colcon build --symlink-install --packages-select chassis_comms
+colcon build --symlink-install --packages-select chassis_communication
 source /home/mzy/ros2_ws/install/setup.bash
-ros2 launch chassis_comms chassis.launch.py can_interface:=vcan0 udp_port:=5005
+ros2 launch chassis_communication chassis.launch.py can_interface:=vcan0 udp_port:=5005
 ```
 
 这里只启动三个节点；`vcan0` 需要先由用户手动创建。**这些树莓派命令尚未执行验证。**

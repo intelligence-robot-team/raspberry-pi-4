@@ -17,21 +17,21 @@
 
 #include <rclcpp/rclcpp.hpp>
 
-#include "chassis_comms/can_frame_codec.hpp"
-#include "chassis_comms/msg/chassis_feedback.hpp"
-#include "chassis_comms/msg/mcu_chassis_command.hpp"
+#include "chassis_communication/can_frame_codec.hpp"
+#include "chassis_communication/msg/chassis_feedback.hpp"
+#include "chassis_communication/msg/mcu_chassis_command.hpp"
 
 namespace
 {
-using CommandMessage = chassis_comms::msg::McuChassisCommand;
-using FeedbackMessage = chassis_comms::msg::ChassisFeedback;
+using CommandMessage = chassis_communication::msg::McuChassisCommand;
+using FeedbackMessage = chassis_communication::msg::ChassisFeedback;
 
 constexpr std::int64_t kDefaultReceivePollPeriodMs = 5;
 constexpr std::size_t kMaxFramesPerPoll = 64U;
 
-chassis_comms::can::Frame fromSocketCan(const can_frame & raw) noexcept
+chassis_communication::can::Frame fromSocketCan(const can_frame & raw) noexcept
 {
-  chassis_comms::can::Frame frame;
+  chassis_communication::can::Frame frame;
   frame.id = static_cast<std::uint32_t>(raw.can_id & CAN_EFF_MASK);
   frame.extended = (raw.can_id & CAN_EFF_FLAG) != 0U;
   frame.remote = (raw.can_id & CAN_RTR_FLAG) != 0U;
@@ -41,10 +41,10 @@ chassis_comms::can::Frame fromSocketCan(const can_frame & raw) noexcept
   return frame;
 }
 
-can_frame toSocketCan(const chassis_comms::can::Frame & frame) noexcept
+can_frame toSocketCan(const chassis_communication::can::Frame & frame) noexcept
 {
   can_frame raw{};
-  canid_t id = static_cast<canid_t>(frame.id & chassis_comms::can::kMaxExtendedFrameId);
+  canid_t id = static_cast<canid_t>(frame.id & chassis_communication::can::kMaxExtendedFrameId);
   if (frame.extended) {
     id |= CAN_EFF_FLAG;
   }
@@ -152,9 +152,9 @@ private:
 
   void sendCommand(const CommandMessage & message)
   {
-    const chassis_comms::protocol::Command command{
+    const chassis_communication::protocol::Command command{
       message.mode, message.seq, message.a, message.b, message.c};
-    const can_frame raw = toSocketCan(chassis_comms::can::encodeCommandFrame(command));
+    const can_frame raw = toSocketCan(chassis_communication::can::encodeCommandFrame(command));
 
     ssize_t written = 0;
     do {
@@ -209,8 +209,8 @@ private:
         continue;
       }
 
-      chassis_comms::protocol::Feedback feedback;
-      if (!chassis_comms::can::decodeFeedbackFrame(fromSocketCan(raw), feedback)) {
+      chassis_communication::protocol::Feedback feedback;
+      if (!chassis_communication::can::decodeFeedbackFrame(fromSocketCan(raw), feedback)) {
         continue;
       }
 

@@ -16,13 +16,13 @@
 
 #include <rclcpp/rclcpp.hpp>
 
-#include "chassis_comms/msg/mcu_chassis_command.hpp"
-#include "chassis_comms/protocol.hpp"
-#include "chassis_comms/udp_command.hpp"
+#include "chassis_communication/msg/mcu_chassis_command.hpp"
+#include "chassis_communication/protocol.hpp"
+#include "chassis_communication/udp_command.hpp"
 
 namespace
 {
-using CommandMessage = chassis_comms::msg::McuChassisCommand;
+using CommandMessage = chassis_communication::msg::McuChassisCommand;
 
 constexpr std::size_t kReceiveBufferSize = 64U;
 constexpr std::size_t kMaxDatagramsPerPoll = 32U;
@@ -136,8 +136,8 @@ private:
         return;
       }
 
-      chassis_comms::protocol::Command command;
-      if (!chassis_comms::udp::decodeCommandDatagram(
+      chassis_communication::protocol::Command command;
+      if (!chassis_communication::udp::decodeCommandDatagram(
           buffer.data(), static_cast<std::size_t>(received), command))
       {
         RCLCPP_WARN_THROTTLE(

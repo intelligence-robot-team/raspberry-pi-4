@@ -1,12 +1,12 @@
-#ifndef CHASSIS_COMMS_UDP_COMMAND_HPP_
-#define CHASSIS_COMMS_UDP_COMMAND_HPP_
+#ifndef CHASSIS_COMMUNICATION_UDP_COMMAND_HPP_
+#define CHASSIS_COMMUNICATION_UDP_COMMAND_HPP_
 
 #include <cstddef>
 #include <cstdint>
 
-#include "chassis_comms/protocol.hpp"
+#include "chassis_communication/protocol.hpp"
 
-namespace chassis_comms::udp
+namespace chassis_communication::udp
 {
 
 // Remote UDP datagrams carry the same eight bytes as the MCU command payload:
@@ -30,7 +30,7 @@ namespace chassis_comms::udp
   return true;
 }
 
-}  // namespace chassis_comms::udp
+}  // namespace chassis_communication::udp
 
-#endif  // CHASSIS_COMMS_UDP_COMMAND_HPP_
+#endif  // CHASSIS_COMMUNICATION_UDP_COMMAND_HPP_
 

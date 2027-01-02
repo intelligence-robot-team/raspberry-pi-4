@@ -1,4 +1,4 @@
-#include "chassis_comms/protocol.hpp"
+#include "chassis_communication/protocol.hpp"
 
 #include <cstdint>
 #include <iostream>
@@ -6,7 +6,7 @@
 
 namespace
 {
-namespace protocol = chassis_comms::protocol;
+namespace protocol = chassis_communication::protocol;
 
 static_assert(protocol::kCommandFrameId == 0x100U, "command frame ID changed");
 static_assert(protocol::kFeedbackFrameId == 0x101U, "feedback frame ID changed");

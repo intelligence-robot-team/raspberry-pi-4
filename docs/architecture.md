@@ -36,9 +36,9 @@ STM32
 
 | Topic | 类型 | 方向 | QoS |
 |---|---|---|---|
-| `/chassis/remote_command` | `chassis_comms/msg/McuChassisCommand` | 输入节点 → 接口节点 | KeepLast(1), Reliable, Volatile |
-| `/chassis/mcu_command` | `chassis_comms/msg/McuChassisCommand` | 接口节点 → CAN 桥 | KeepLast(1), Reliable, Volatile |
-| `/chassis/feedback` | `chassis_comms/msg/ChassisFeedback` | CAN 桥 → 消费者 | KeepLast(1), BestEffort, Volatile |
+| `/chassis/remote_command` | `chassis_communication/msg/McuChassisCommand` | 输入节点 → 接口节点 | KeepLast(1), Reliable, Volatile |
+| `/chassis/mcu_command` | `chassis_communication/msg/McuChassisCommand` | 接口节点 → CAN 桥 | KeepLast(1), Reliable, Volatile |
+| `/chassis/feedback` | `chassis_communication/msg/ChassisFeedback` | CAN 桥 → 消费者 | KeepLast(1), BestEffort, Volatile |
 
 `McuChassisCommand` 字段是 `std_msgs/Header header`、`uint8 mode`、`uint8 seq`、
 `int16 a`、`int16 b`、`int16 c`。`header` 不是 UDP 或 CAN 协议字段；输入节点把接收时间写入
@@ -106,13 +106,13 @@ QoS 和 Topic 见上表；输入节点通过定时轮询非阻塞读取 UDP sock
 ## Package 目录
 
 ```text
-src/chassis_comms/
+src/chassis_communication/
 ├── CMakeLists.txt
 ├── package.xml
 ├── msg/
 │   ├── McuChassisCommand.msg
 │   └── ChassisFeedback.msg
-├── include/chassis_comms/
+├── include/chassis_communication/
 │   ├── protocol.hpp
 │   ├── udp_command.hpp
 │   └── can_frame_codec.hpp

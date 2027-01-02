@@ -1,9 +1,9 @@
-#include "chassis_comms/protocol.hpp"
+#include "chassis_communication/protocol.hpp"
 
 #include <cstddef>
 #include <cstdint>
 
-namespace chassis_comms::protocol
+namespace chassis_communication::protocol
 {
 namespace
 {
@@ -64,4 +64,4 @@ Feedback decodeFeedback(const Payload & payload) noexcept
   return feedback;
 }
 
-}  // namespace chassis_comms::protocol
+}  // namespace chassis_communication::protocol

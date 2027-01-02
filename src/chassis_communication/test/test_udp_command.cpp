@@ -1,4 +1,4 @@
-#include "chassis_comms/udp_command.hpp"
+#include "chassis_communication/udp_command.hpp"
 
 #include <array>
 #include <cstdint>
@@ -6,7 +6,7 @@
 
 namespace
 {
-namespace protocol = chassis_comms::protocol;
+namespace protocol = chassis_communication::protocol;
 
 int g_failures = 0;
 
@@ -24,7 +24,7 @@ void expectRejected(const char * name, const std::uint8_t * data, const std::siz
 {
   const protocol::Command sentinel{9U, 8U, 7, 6, 5};
   protocol::Command actual = sentinel;
-  const bool accepted = chassis_comms::udp::decodeCommandDatagram(data, size, actual);
+  const bool accepted = chassis_communication::udp::decodeCommandDatagram(data, size, actual);
   if (!accepted && sameFields(actual, sentinel)) {
     std::cout << "[PASS] " << name << '\n';
     return;
@@ -40,7 +40,7 @@ void testValidDatagram()
     0x04U, 0x12U, 0xFAU, 0x00U, 0x9CU, 0xFFU, 0x23U, 0x06U};
   const protocol::Command expected{4U, 0x12U, 250, -100, 1571};
   protocol::Command actual;
-  const bool accepted = chassis_comms::udp::decodeCommandDatagram(
+  const bool accepted = chassis_communication::udp::decodeCommandDatagram(
     datagram.data(), datagram.size(), actual);
   if (accepted && sameFields(actual, expected)) {
     std::cout << "[PASS] eight-byte datagram decodes to the command fields\n";

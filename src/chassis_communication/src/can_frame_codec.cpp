@@ -1,8 +1,8 @@
-#include "chassis_comms/can_frame_codec.hpp"
+#include "chassis_communication/can_frame_codec.hpp"
 
 #include <cstdint>
 
-namespace chassis_comms::can
+namespace chassis_communication::can
 {
 Frame encodeCommandFrame(const protocol::Command & command) noexcept
 {
@@ -33,5 +33,5 @@ bool decodeFeedbackFrame(
   feedback = protocol::decodeFeedback(frame.data);
   return true;
 }
-}  // namespace chassis_comms::can
+}  // namespace chassis_communication::can
 

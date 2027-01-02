@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
-project(chassis_comms LANGUAGES C CXX)
+project(chassis_communication LANGUAGES C CXX)
 
 function(chassis_enable_warnings target)
   if(MSVC)
